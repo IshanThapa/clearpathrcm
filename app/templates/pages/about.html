@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}About Us | {{ site.company_name }}{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow eyebrow-light">About us</p>
+    <h1>Revenue cycle specialists who treat your practice like our own</h1>
+    <p class="lead">We exist so clinicians can spend their time on patient care instead of payer phone trees.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split split-top">
+    <div class="prose">
+      <h2>Who we are</h2>
+      <p>{{ site.company_name }} is a revenue cycle management company serving healthcare providers across the United States. Our team of billers, AR specialists and credentialed medical coders works as an extension of your front office and billing department.</p>
+      <p>We work inside the systems you already use, follow your payers' rules, and report on the numbers that matter — days in AR, net collection rate, denial rate and coding accuracy.</p>
+      <h2>How we work</h2>
+      <p>Every client gets a dedicated account manager, a named team, and a monthly performance review. If something isn't working, we tell you — and we fix the upstream cause, not just the claim.</p>
+    </div>
+    <div class="values">
+      <div class="card value-card">{{ icon("shield") }}<h3>Compliance first</h3><p>HIPAA safeguards, coding to documentation, and no upcoding — ever.</p></div>
+      <div class="card value-card">{{ icon("activity") }}<h3>Transparent results</h3><p>You see the same KPIs we see, every month.</p></div>
+      <div class="card value-card">{{ icon("users") }}<h3>Credentialed people</h3><p>Coders with AAPC or AHIMA credentials and ongoing education.</p></div>
+      <div class="card value-card">{{ icon("clock") }}<h3>Fast turnaround</h3><p>Charges, coding and rejections handled within agreed SLAs.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head"><h2>Specialties we support</h2></div>
+    <ul class="chip-list">
+      {% for sp in specialties %}<li class="chip">{{ sp }}</li>{% endfor %}
+    </ul>
+  </div>
+</section>
+
+{% include "partials/cta_band.html" %}
+{% endblock %}

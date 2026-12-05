@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ site.company_name }} | AR Management, Medical Billing &amp; Coding{% endblock %}</title>
+  <meta name="description" content="{% block description %}{{ site.company_name }} helps US healthcare providers get paid faster with accounts receivable management, medical billing and certified medical coding.{% endblock %}">
+  <meta name="htmx-config" content='{"includeIndicatorStyles": false}'>
+  <link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/css/styles.css">
+  <script src="/static/js/htmx.min.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">+</span>
+        <span>{{ site.company_name }}</span>
+      </a>
+
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-toggle-label" aria-label="Toggle menu"><span></span></label>
+
+      {% set path = request.url.path %}
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li class="has-sub">
+            <a href="/services" {% if path.startswith('/services') %}aria-current="page"{% endif %}>Services</a>
+            <ul class="sub-nav">
+              {% for s in nav_services %}
+              <li><a href="/services/{{ s.slug }}">{{ s.name }}</a></li>
+              {% endfor %}
+            </ul>
+          </li>
+          <li><a href="/about" {% if path == '/about' %}aria-current="page"{% endif %}>About</a></li>
+          <li><a href="/hipaa" {% if path == '/hipaa' %}aria-current="page"{% endif %}>HIPAA</a></li>
+          <li><a href="/contact" class="btn btn-primary btn-sm">Free AR audit</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand brand-light" href="/">
+          <span class="brand-mark" aria-hidden="true">+</span>
+          <span>{{ site.company_name }}</span>
+        </a>
+        <p>Revenue cycle services for US physician practices, hospitals, labs and ambulatory surgery centers.</p>
+        <p class="footer-contact">
+          {{ icon("mail", "icon icon-sm") }} <a href="mailto:{{ site.company_email }}">{{ site.company_email }}</a><br>
+          {{ icon("phone", "icon icon-sm") }} {{ site.company_phone }}
+        </p>
+      </div>
+      <div>
+        <h3>Services</h3>
+        <ul>
+          {% for s in nav_services %}
+          <li><a href="/services/{{ s.slug }}">{{ s.name }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div>
+        <h3>Company</h3>
+        <ul>
+          <li><a href="/about">About us</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="/hipaa">HIPAA compliance</a></li>
+          <li><a href="/privacy">Privacy policy</a></li>
+          <li><a href="/terms">Terms of use</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Billing &amp; coding updates</h3>
+        <p>Monthly notes on payer policy changes and coding updates. No spam.</p>
+        {% include "partials/subscribe_form.html" %}
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; {{ current_year }} {{ site.company_name }}. All rights reserved.</p>
+      <p>CPT&reg; is a registered trademark of the American Medical Association.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Terms of Use | {{ site.company_name }}{% endblock %}
+{% block content %}
+{#- Template terms: have qualified legal counsel review before publishing. -#}
+<section class="page-hero page-hero-sm">
+  <div class="container">
+    <p class="eyebrow eyebrow-light">Legal</p>
+    <h1>Terms of Use</h1>
+    <p class="lead">Effective date: October 23, 2026</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <article class="prose legal narrow-prose">
+      <p>These Terms of Use govern your use of this website operated by {{ site.company_name }}. By using the website you agree to these terms.</p>
+      <h2>Informational purposes only</h2>
+      <p>Content on this website, including the revenue estimator, is general information and is not legal, financial, coding or reimbursement advice. Estimates are illustrative and are not a guarantee of results. Services are provided only under a signed client agreement.</p>
+      <h2>Acceptable use</h2>
+      <p>You agree not to misuse the website, including by submitting protected health information through website forms, attempting unauthorized access, or interfering with its operation.</p>
+      <h2>Intellectual property</h2>
+      <p>The website and its content are owned by {{ site.company_name }} or its licensors. CPT&reg; is a registered trademark of the American Medical Association. ICD-10 is maintained by the World Health Organization and adapted for US use by CMS and NCHS.</p>
+      <h2>Disclaimer and limitation of liability</h2>
+      <p>The website is provided "as is" without warranties of any kind. To the fullest extent permitted by law, {{ site.company_name }} is not liable for any indirect or consequential damages arising from your use of the website.</p>
+      <h2>Privacy</h2>
+      <p>Your use of the website is also governed by our <a href="/privacy">Privacy Policy</a>.</p>
+      <h2>Contact</h2>
+      <p>Questions about these terms: <a href="mailto:{{ site.company_email }}">{{ site.company_email }}</a>.</p>
+    </article>
+  </div>
+</section>
+{% endblock %}

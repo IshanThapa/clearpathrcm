@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="htmx-config" content='{"includeIndicatorStyles": false}'>
+  <title>Leads | {{ site.company_name }} Admin</title>
+  <link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/css/styles.css">
+  <script src="/static/js/htmx.min.js" defer></script>
+</head>
+<body class="admin">
+  <header class="admin-header">
+    <div class="container header-inner">
+      <a class="brand brand-light" href="/admin"><span class="brand-mark" aria-hidden="true">+</span><span>{{ site.company_name }} Admin</span></a>
+      <a class="admin-site-link" href="/">View site &rarr;</a>
+    </div>
+  </header>
+
+  <main class="container admin-main">
+    <div class="admin-stats">
+      {% for s in statuses %}
+      <div class="kpi"><span class="kpi-value">{{ counts.get(s, 0) }}</span><span class="kpi-label">{{ s|capitalize }} leads</span></div>
+      {% endfor %}
+      <div class="kpi"><span class="kpi-value">{{ subscriber_count }}</span><span class="kpi-label">Newsletter subscribers</span></div>
+    </div>
+
+    <div class="admin-toolbar">
+      <h1>Contact requests</h1>
+      <label class="admin-filter">Status
+        <select name="status" hx-get="/admin" hx-target="#leads-table" hx-swap="outerHTML" hx-push-url="true" hx-indicator="#admin-spinner">
+          <option value="">All</option>
+          {% for s in statuses %}<option value="{{ s }}" {% if current == s %}selected{% endif %}>{{ s|capitalize }}</option>{% endfor %}
+        </select>
+        <span id="admin-spinner" class="htmx-indicator spinner" aria-hidden="true"></span>
+      </label>
+    </div>
+
+    {% include "admin/leads_table.html" %}
+  </main>
+</body>
+</html>

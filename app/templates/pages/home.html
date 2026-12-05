@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">Revenue cycle management for US healthcare</p>
+      <h1>Get paid faster for the care you deliver.</h1>
+      <p class="lead">
+        {{ site.company_name }} handles <strong>accounts receivable follow-up</strong>,
+        <strong>medical billing</strong> and <strong>certified medical coding</strong> for
+        physician practices, hospitals, labs and ASCs — so your team can focus on patients, not payers.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-accent btn-lg" href="/contact?service=audit">Get a free AR audit</a>
+        <a class="btn btn-ghost btn-lg" href="/services">Explore services {{ icon("arrow", "icon icon-sm") }}</a>
+      </div>
+      <ul class="hero-trust">
+        <li>{{ icon("shield", "icon icon-sm") }} HIPAA-compliant, BAA signed</li>
+        <li>{{ icon("users", "icon icon-sm") }} AAPC &amp; AHIMA-credentialed coders</li>
+        <li>{{ icon("clock", "icon icon-sm") }} Onboarded in 2–3 weeks</li>
+      </ul>
+    </div>
+
+    <div class="hero-panel" aria-label="Sample AR aging snapshot">
+      <div class="panel-head">
+        <span>AR aging snapshot</span>
+        <span class="panel-tag">Sample</span>
+      </div>
+      <div class="aging">
+        {% for bucket, pct, cls in [("0–30", 58, ""), ("31–60", 20, ""), ("61–90", 10, ""), ("91–120", 7, "warn"), ("120+", 5, "danger")] %}
+        <div class="aging-row">
+          <span class="aging-label">{{ bucket }} days</span>
+          <span class="aging-bar"><span class="aging-fill aging-{{ pct }} {{ cls }}"></span></span>
+          <span class="aging-pct">{{ pct }}%</span>
+        </div>
+        {% endfor %}
+      </div>
+      <div class="panel-stats">
+        <div><span class="stat-value">32</span><span class="stat-label">Days in AR</span></div>
+        <div><span class="stat-value">96%</span><span class="stat-label">Net collection</span></div>
+        <div><span class="stat-value">4.1%</span><span class="stat-label">Denial rate</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">What we do</p>
+      <h2>Three services. One goal: a healthier revenue cycle.</h2>
+      <p>Use one service or the full stack — we plug into your existing EHR and practice-management system.</p>
+    </div>
+    <div class="card-grid">
+      {% for s in services %}
+      <article class="card service-card">
+        <div class="card-icon">{{ icon(s.icon) }}</div>
+        <h3>{{ s.name }}</h3>
+        <p>{{ s.tagline }}</p>
+        <ul class="check-list">
+          {% for title, _ in s.features[:4] %}
+          <li>{{ icon("check", "icon icon-sm") }} {{ title }}</li>
+          {% endfor %}
+        </ul>
+        <a class="card-link" href="/services/{{ s.slug }}">Learn more {{ icon("arrow", "icon icon-sm") }}</a>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="estimator">
+  <div class="container estimator-grid">
+    <div>
+      <p class="eyebrow">Revenue leak estimator</p>
+      <h2>How much is your AR leaving on the table?</h2>
+      <p>Adjust the numbers to match your practice. The estimate updates as you type.</p>
+      <form class="card estimator-form" hx-post="/htmx/estimate" hx-target="#estimate-result" hx-swap="outerHTML"
+            hx-trigger="input delay:400ms, submit">
+        <div class="field">
+          <label for="monthly_revenue">Monthly expected reimbursement ($)</label>
+          <input id="monthly_revenue" name="monthly_revenue" type="number" min="1000" step="1000" value="{{ estimate.monthly_revenue|int }}">
+        </div>
+        <div class="field">
+          <label for="collection_rate">Net collection rate (%)</label>
+          <input id="collection_rate" name="collection_rate" type="number" min="1" max="100" step="0.5" value="{{ estimate.collection_rate|int }}">
+        </div>
+        <div class="field">
+          <label for="denial_rate">Initial claim denial rate (%)</label>
+          <input id="denial_rate" name="denial_rate" type="number" min="0" max="100" step="0.5" value="{{ estimate.denial_rate|int }}">
+        </div>
+        <div class="field">
+          <label for="ar_days">Days in AR</label>
+          <input id="ar_days" name="ar_days" type="number" min="0" max="365" step="1" value="{{ estimate.ar_days|int }}">
+        </div>
+        <noscript><button class="btn btn-primary" type="submit">Calculate</button></noscript>
+      </form>
+    </div>
+    <div>
+      {% include "partials/estimate_result.html" %}
+      <a class="btn btn-primary btn-block" href="/contact?service=audit">Get a precise number with a free audit</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">How it works</p>
+      <h2>From first call to first results in weeks, not months</h2>
+    </div>
+    <ol class="steps">
+      {% for title, text in process %}
+      <li class="step">
+        <span class="step-num">{{ loop.index }}</span>
+        <h3>{{ title }}</h3>
+        <p>{{ text }}</p>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="section section-dark">
+  <div class="container split">
+    <div>
+      <p class="eyebrow eyebrow-light">Built for compliance</p>
+      <h2>Your patients' data is protected at every step.</h2>
+      <p>We operate as your HIPAA Business Associate. Access is role-based, logged and limited to the minimum necessary, and every team member completes annual HIPAA training.</p>
+      <a class="btn btn-accent" href="/hipaa">Our HIPAA program</a>
+    </div>
+    <ul class="feature-list">
+      <li>{{ icon("shield") }}<div><strong>Business Associate Agreement</strong><span>Signed before we touch any PHI.</span></div></li>
+      <li>{{ icon("lock") }}<div><strong>Encrypted access</strong><span>MFA, VPN and encryption in transit and at rest.</span></div></li>
+      <li>{{ icon("activity") }}<div><strong>Audit trails</strong><span>Every chart and claim action is attributable.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Specialties</p>
+      <h2>Experience across the specialties we serve</h2>
+    </div>
+    <ul class="chip-list">
+      {% for sp in specialties %}<li class="chip">{{ sp }}</li>{% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container narrow">
+    <div class="section-head">
+      <p class="eyebrow">FAQ</p>
+      <h2>Common questions</h2>
+    </div>
+    <div class="faq">
+      {% for q, a in faqs %}
+      <details>
+        <summary>{{ q }}</summary>
+        <p>{{ a }}</p>
+      </details>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="container cta-inner">
+    <div>
+      <h2>Ready to clean up your AR?</h2>
+      <p>Get a free, no-obligation assessment of your claims, denials and coding.</p>
+    </div>
+    <a class="btn btn-accent btn-lg" href="/contact?service=audit">Book my free audit</a>
+  </div>
+</section>
+{% endblock %}

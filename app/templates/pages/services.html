@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Services | {{ site.company_name }}{% endblock %}
+{% block description %}AR management, medical billing and medical coding services for US healthcare providers.{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow eyebrow-light">Services</p>
+    <h1>Revenue cycle services that pay for themselves</h1>
+    <p class="lead">Pick the piece of the revenue cycle you need help with, or hand us the whole thing.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    {% for s in services %}
+    <article class="service-row">
+      <div class="service-row-head">
+        <div class="card-icon">{{ icon(s.icon) }}</div>
+        <div>
+          <h2>{{ s.title }}</h2>
+          <p class="lead-sm">{{ s.summary }}</p>
+          <a class="btn btn-outline btn-sm" href="/services/{{ s.slug }}">Full details {{ icon("arrow", "icon icon-sm") }}</a>
+        </div>
+      </div>
+      <ul class="check-list check-columns">
+        {% for title, _ in s.features %}
+        <li>{{ icon("check", "icon icon-sm") }} {{ title }}</li>
+        {% endfor %}
+      </ul>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head"><h2>Our engagement process</h2></div>
+    <ol class="steps">
+      {% for title, text in process %}
+      <li class="step"><span class="step-num">{{ loop.index }}</span><h3>{{ title }}</h3><p>{{ text }}</p></li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+{% include "partials/cta_band.html" %}
+{% endblock %}

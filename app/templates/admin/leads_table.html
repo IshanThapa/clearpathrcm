@@ -1,0 +1,14 @@
+<div id="leads-table" class="table-wrap">
+  {% if leads %}
+  <table class="data-table">
+    <thead>
+      <tr><th>Received</th><th>Contact</th><th>Organization</th><th>Interest</th><th>Message</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+      {% for lead in leads %}{% include "admin/lead_row.html" %}{% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="empty-state">No contact requests{% if current %} with status “{{ current }}”{% endif %} yet.</p>
+  {% endif %}
+</div>

@@ -1,0 +1,31 @@
+<div id="estimate-result" class="estimate-result" aria-live="polite">
+  {% if error %}
+    <p class="alert alert-error">{{ error }}</p>
+  {% else %}
+    <div class="estimate-figure">
+      <span class="estimate-label">Potential added collections / year</span>
+      <span class="estimate-value">{{ estimate.annual_lift|money }}</span>
+      <span class="estimate-note">
+        {% if estimate.annual_lift > 0 %}by lifting net collection rate from {{ '%g'|format(estimate.collection_rate) }}% to 96%
+        {% else %}your collection rate already meets the 96% benchmark{% endif %}
+      </span>
+    </div>
+    <div class="estimate-figure">
+      <span class="estimate-label">One-time cash freed from AR</span>
+      <span class="estimate-value">{{ estimate.cash_acceleration|money }}</span>
+      <span class="estimate-note">
+        {% if estimate.cash_acceleration > 0 %}by reducing days in AR from {{ '%g'|format(estimate.ar_days) }} to 35
+        {% else %}your days in AR are already at or under 35{% endif %}
+      </span>
+    </div>
+    <div class="estimate-figure">
+      <span class="estimate-label">Claims denied on first pass / month</span>
+      <span class="estimate-value {% if estimate.denial_above_benchmark %}is-warn{% endif %}">{{ estimate.monthly_denied|money }}</span>
+      <span class="estimate-note">
+        {% if estimate.denial_above_benchmark %}{{ '%g'|format(estimate.denial_rate) }}% denial rate is above the 5% benchmark
+        {% else %}your denial rate is within the 5% benchmark{% endif %}
+      </span>
+    </div>
+    <p class="estimate-disclaimer">Illustrative estimate based on common industry benchmarks; actual results depend on payer mix, specialty and documentation.</p>
+  {% endif %}
+</div>

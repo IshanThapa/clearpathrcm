@@ -1,0 +1,21 @@
+<tr id="lead-{{ lead.id }}">
+  <td class="nowrap">{{ lead.created_at.strftime('%b %d, %Y') }}<br><small>{{ lead.created_at.strftime('%H:%M UTC') }}</small></td>
+  <td>
+    <strong>{{ lead.name }}</strong><br>
+    <a href="mailto:{{ lead.email }}">{{ lead.email }}</a>
+    {% if lead.phone %}<br><small>{{ lead.phone }}</small>{% endif %}
+  </td>
+  <td>{{ lead.organization or '—' }}{% if lead.specialty %}<br><small>{{ lead.specialty }}</small>{% endif %}</td>
+  <td>{{ choices.get(lead.service_interest, lead.service_interest) }}</td>
+  <td class="message-cell">
+    {% if lead.message|length > 120 %}
+    <details><summary>{{ lead.message[:120] }}…</summary><p>{{ lead.message }}</p></details>
+    {% else %}{{ lead.message }}{% endif %}
+  </td>
+  <td>
+    <select name="status" class="status-select status-{{ lead.status }}" aria-label="Status for {{ lead.name }}"
+            hx-post="/admin/leads/{{ lead.id }}/status" hx-target="closest tr" hx-swap="outerHTML">
+      {% for s in statuses %}<option value="{{ s }}" {% if lead.status == s %}selected{% endif %}>{{ s|capitalize }}</option>{% endfor %}
+    </select>
+  </td>
+</tr>

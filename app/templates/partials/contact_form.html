@@ -1,0 +1,67 @@
+{% macro field_error(name) -%}
+  {% if errors.get(name) %}<p class="field-error" id="{{ name }}-error">{{ errors[name] }}</p>{% endif %}
+{%- endmacro %}
+{% macro invalid(name) -%}
+  {% if errors.get(name) %}aria-invalid="true" aria-describedby="{{ name }}-error"{% endif %}
+{%- endmacro %}
+<form id="contact-form" class="card form-card" hx-post="/htmx/contact" hx-target="this" hx-swap="outerHTML"
+      hx-disabled-elt="find button[type=submit]" hx-indicator="#contact-spinner" novalidate>
+  {% if errors.get('form') %}<div class="alert alert-error" role="alert">{{ errors.form }}</div>
+  {% elif errors %}<div class="alert alert-error" role="alert">Please fix the highlighted fields.</div>{% endif %}
+
+  <div class="form-grid">
+    <div class="field">
+      <label for="name">Full name <span class="req">*</span></label>
+      <input id="name" name="name" type="text" maxlength="120" autocomplete="name" required value="{{ form.get('name', '') }}" {{ invalid('name') }}>
+      {{ field_error('name') }}
+    </div>
+    <div class="field">
+      <label for="email">Work email <span class="req">*</span></label>
+      <input id="email" name="email" type="email" maxlength="254" autocomplete="email" required value="{{ form.get('email', '') }}" {{ invalid('email') }}>
+      {{ field_error('email') }}
+    </div>
+    <div class="field">
+      <label for="phone">Phone</label>
+      <input id="phone" name="phone" type="tel" maxlength="40" autocomplete="tel" value="{{ form.get('phone', '') }}" {{ invalid('phone') }}>
+      {{ field_error('phone') }}
+    </div>
+    <div class="field">
+      <label for="organization">Practice / organization</label>
+      <input id="organization" name="organization" type="text" maxlength="160" autocomplete="organization" value="{{ form.get('organization', '') }}" {{ invalid('organization') }}>
+      {{ field_error('organization') }}
+    </div>
+    <div class="field">
+      <label for="specialty">Specialty</label>
+      <input id="specialty" name="specialty" type="text" maxlength="120" placeholder="e.g. Cardiology" value="{{ form.get('specialty', '') }}" {{ invalid('specialty') }}>
+      {{ field_error('specialty') }}
+    </div>
+    <div class="field">
+      <label for="service_interest">I'm interested in <span class="req">*</span></label>
+      <select id="service_interest" name="service_interest" required {{ invalid('service_interest') }}>
+        <option value="">Choose a service…</option>
+        {% for value, label in choices.items() %}
+        <option value="{{ value }}" {% if form.get('service_interest') == value %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+      {{ field_error('service_interest') }}
+    </div>
+    <div class="field field-full">
+      <label for="message">How can we help? <span class="req">*</span></label>
+      <textarea id="message" name="message" rows="5" maxlength="2000" required {{ invalid('message') }}
+        placeholder="Tell us about your claim volume, payer mix, EHR, and biggest billing challenge.">{{ form.get('message', '') }}</textarea>
+      {{ field_error('message') }}
+    </div>
+    <div class="hp-field" aria-hidden="true">
+      <label for="website">Leave this empty</label>
+      <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+    </div>
+  </div>
+
+  <p class="phi-notice"><strong>Please don't include patient information (PHI)</strong> in this form. We'll set up a secure channel and sign a BAA before reviewing any patient data.</p>
+
+  <div class="form-actions">
+    <button class="btn btn-primary" type="submit">Request my free assessment</button>
+    <span id="contact-spinner" class="htmx-indicator spinner" aria-hidden="true"></span>
+  </div>
+  <p class="form-fineprint">By submitting, you agree to our <a href="/privacy">Privacy Policy</a>.</p>
+</form>

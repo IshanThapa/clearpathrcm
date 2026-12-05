@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}{{ service.title }} | {{ site.company_name }}{% endblock %}
+{% block description %}{{ service.tagline }} {{ service.summary }}{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/services">Services</a> / <span>{{ service.name }}</span></nav>
+    <h1>{{ service.title }}</h1>
+    <p class="lead">{{ service.tagline }}</p>
+    <a class="btn btn-accent" href="/contact?service={{ service.slug }}">Talk to a specialist</a>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="kpi-row">
+      {% for label, value in service.kpis %}
+      <div class="kpi"><span class="kpi-value">{{ value }}</span><span class="kpi-label">{{ label }}</span></div>
+      {% endfor %}
+    </div>
+    <p class="kpi-caption">Performance targets we manage to and report on monthly.</p>
+
+    <div class="section-head section-head-left">
+      <h2>What's included</h2>
+      <p>{{ service.summary }}</p>
+    </div>
+    <div class="feature-grid">
+      {% for title, text in service.features %}
+      <div class="feature">
+        <span class="feature-check">{{ icon("check", "icon icon-sm") }}</span>
+        <div><h3>{{ title }}</h3><p>{{ text }}</p></div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head"><h2>Pairs well with</h2></div>
+    <div class="card-grid card-grid-2">
+      {% for s in others %}
+      <a class="card service-card card-hover" href="/services/{{ s.slug }}">
+        <div class="card-icon">{{ icon(s.icon) }}</div>
+        <h3>{{ s.name }}</h3>
+        <p>{{ s.tagline }}</p>
+        <span class="card-link">Learn more {{ icon("arrow", "icon icon-sm") }}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% include "partials/cta_band.html" %}
+{% endblock %}

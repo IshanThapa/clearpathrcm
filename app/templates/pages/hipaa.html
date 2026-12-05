@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}HIPAA Compliance | {{ site.company_name }}{% endblock %}
+{% block description %}How {{ site.company_name }} safeguards protected health information as a HIPAA Business Associate.{% endblock %}
+{% block content %}
+<section class="page-hero page-hero-sm">
+  <div class="container">
+    <p class="eyebrow eyebrow-light">Compliance</p>
+    <h1>HIPAA compliance program</h1>
+    <p class="lead">How we safeguard protected health information as your Business Associate.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="feature-grid">
+      <div class="feature"><span class="feature-check">{{ icon("shield", "icon icon-sm") }}</span><div><h3>Business Associate Agreements</h3><p>Signed with every client before PHI access, and with any subcontractor that may handle PHI.</p></div></div>
+      <div class="feature"><span class="feature-check">{{ icon("users", "icon icon-sm") }}</span><div><h3>Workforce training</h3><p>HIPAA privacy and security training at hire and annually, with signed confidentiality agreements.</p></div></div>
+      <div class="feature"><span class="feature-check">{{ icon("lock", "icon icon-sm") }}</span><div><h3>Access controls</h3><p>Unique user IDs, multi-factor authentication, role-based and minimum-necessary access, prompt de-provisioning.</p></div></div>
+      <div class="feature"><span class="feature-check">{{ icon("activity", "icon icon-sm") }}</span><div><h3>Audit logging</h3><p>Access to client systems and PHI is logged and reviewed for unusual activity.</p></div></div>
+      <div class="feature"><span class="feature-check">{{ icon("file", "icon icon-sm") }}</span><div><h3>Risk assessments</h3><p>Periodic security risk analysis under the HIPAA Security Rule, with documented remediation.</p></div></div>
+      <div class="feature"><span class="feature-check">{{ icon("clock", "icon icon-sm") }}</span><div><h3>Incident response</h3><p>A documented breach-response plan with client notification as required by HIPAA and the BAA.</p></div></div>
+    </div>
+
+    <div class="prose narrow-prose">
+      <h2>Technical safeguards</h2>
+      <ul>
+        <li>Encryption of data in transit (TLS) and at rest on company-managed systems.</li>
+        <li>Work performed inside client EHR/PM systems and clearinghouses over secure connections — PHI is not stored on personal devices.</li>
+        <li>Managed, patched workstations with endpoint protection and screen-lock policies.</li>
+      </ul>
+      <h2>Requesting our compliance documentation</h2>
+      <p>Clients and prospective clients can request our BAA template and security questionnaire responses by emailing <a href="mailto:{{ site.privacy_email }}">{{ site.privacy_email }}</a>.</p>
+      <p>See also our <a href="/privacy">Privacy Policy</a>.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}
